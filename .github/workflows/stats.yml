@@ -6,6 +6,9 @@ on:
     # Runs every 2 hours
     - cron: "0 */2 * * *"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Generate language-stats.svg
@@ -20,7 +23,7 @@ jobs:
       - name: Generate stats SVG
         run: node scripts/generate-stats.mjs
         env:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit updated SVG
         uses: stefanzweifel/git-auto-commit-action@v5
